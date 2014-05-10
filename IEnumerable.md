@@ -54,64 +54,122 @@ count(predicate?: (t: T) => boolean): number;
 Counts the number of items.  Can optionally filter items using the `predicate` function.
 
 #### distinct
+```typescript
 distinct(comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
+```
 
 #### except
+```typescript
 except(second: IEnumerable<T>, comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 except(second: T[], comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
+```
 
 #### first
+```typescript
 first(match?: (t: T) => boolean): T;
+```
 
 #### groupBy
+```typescript
 groupBy<TKey>(keySelector: (t: T) => TKey, comparer?: (k1: TKey, k2: TKey) => boolean): IEnumerable<IGrouping<TKey, T>>;
+```
 
 #### intersect
+```typescript
 intersect(second: IEnumerable<T>, comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 intersect(second: T[], comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
+```
 
 #### join
+```typescript
 join<TInner, TKey, TResult>(inner: IEnumerable<TInner>, outerKeySelector: (t: T) => TKey, innerKeySelector: (t: TInner) => TKey, resultSelector: (o: T, i: TInner) => TResult, comparer?: (k1: TKey, k2: TKey) => boolean): IEnumerable<TResult>;
 join<TInner, TKey, TResult>(inner: TInner[], outerKeySelector: (t: T) => TKey, innerKeySelector: (t: TInner) => TKey, resultSelector: (o: T, i: TInner) => TResult, comparer?: (k1: TKey, k2: TKey) => boolean): IEnumerable<TResult>;
+```
 
 #### last
+```typescript
 last(match?: (t: T) => boolean): T;
+```
 
 #### max
+```typescript
 max(selector?: (t: T) => number): number;
+```
 
 #### min
+```typescript
 min(selector?: (t: T) => number): number;
+```
 
-### orderBy
+#### orderBy
+```typescript
 orderBy<TKey>(keySelector: (t: T) => TKey, comparer?: (f: TKey, s: TKey) => number): IOrderedEnumerable<T>;
+```
+
+#### orderByDescending
+```typescript
 orderByDescending<TKey>(keySelector: (t: T) => TKey, comparer?: (f: TKey, s: TKey) => number): IOrderedEnumerable<T>;
+```
 
+#### reverse
+```typescript
 reverse(): IEnumerable<T>;
+```
 
+#### select
+```typescript
 select<TResult>(selector: (t: T, index?: number) => TResult): IEnumerable<TResult>;
+```
 
+#### selectMany
+```typescript
 selectMany<TResult>(selector: (t: T) => IEnumerable<TResult>): IEnumerable<TResult>;
 selectMany<TResult>(selector: (t: T) => TResult[]): IEnumerable<TResult>;
+```
 
+#### skip
+```typescript
 skip(count: number): IEnumerable<T>;
+```
 
+#### skipWhile
+```typescript
 skipWhile(predicate: (t: T, index?: number) => boolean): IEnumerable<T>;
+```
 
+#### sum
+```typescript
 sum(selector?: (t: T) => number): number;
+```
 
+#### take
+```typescript
 take(count: number): IEnumerable<T>;
+```
 
+#### takeWhile
+```typescript
 takeWhile(predicate: (t: T, index?: number) => boolean): IEnumerable<T>;
+```
 
+#### toArray
+```typescript
 toArray(): T[];
+```
 
+#### union
+```typescript
 union(second: IEnumerable<T>, comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
-
 union(second: T[], comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
+```
 
+#### where
+```typescript
 where(filter: (t: T) => boolean): IEnumerable<T>;
+```
 
+#### zip
+```typescript
 zip<TSecond, TResult>(second: IEnumerable<TSecond>, resultSelector: (f: T, s: TSecond) => TResult): IEnumerable<TResult>;
-
 zip<TSecond, TResult>(second: TSecond[], resultSelector: (f: T, s: TSecond) => TResult): IEnumerable<TResult>;
+```
