@@ -117,13 +117,13 @@ Uses Math.min to determine the min of all items.  The optional `selector` functi
 ```typescript
 orderBy<TKey>(keySelector: (t: T) => TKey, comparer?: (f: TKey, s: TKey) => number): IOrderedEnumerable<T>;
 ```
-**Does not enumerate.** Creates an [IOrderedIEnumerable<T>](IOrderedEnumerable) by ordering based on the key from the `keySelector` function.  The optional `comparer` function can be used for custom comparison.
+**Does not enumerate.** Creates an [IOrderedEnumerable<T>](IOrderedEnumerable) by ordering based on the key from the `keySelector` function.  The optional `comparer` function can be used for custom comparison.
 
 ### orderByDescending
 ```typescript
 orderByDescending<TKey>(keySelector: (t: T) => TKey, comparer?: (f: TKey, s: TKey) => number): IOrderedEnumerable<T>;
 ```
-**Does not enumerate.** Creates an [IOrderedIEnumerable<T>](IOrderedEnumerable) by ordering in descending order based on the key from the `keySelector` function.  The optional `comparer` function can be used for custom comparison.
+**Does not enumerate.** Creates an [IOrderedEnumerable<T>](IOrderedEnumerable) by ordering in descending order based on the key from the `keySelector` function.  The optional `comparer` function can be used for custom comparison.
 
 ### reverse
 ```typescript
