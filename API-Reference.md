@@ -1,7 +1,5 @@
 All methods are scoped to `exjs` namespace.  The extension method `en()` is attached to `Array.prototype` to allow for terse usage.
 
-### IEnumerable
-
 The IEnumerable pattern is an imitation of C#'s IEnumerable pattern:
 ```typescript
 interface IEnumerable<T> {
@@ -33,4 +31,4 @@ var m1s = e.toArray();
 
 
 #### IEnumerable&lt;T&gt;
-* getEnumerator(): IEnumerator&lt;T&gt; - creates enumerator on `this` enumerable
+* getEnumerator(): [IEnumerator&lt;T&gt;](IEnumerator&lt;T&gt;) - creates enumerator on `this` enumerable
