@@ -31,4 +31,4 @@ var m1s = e.toArray();
 
 
 #### IEnumerable&lt;T&gt;
-* getEnumerator(): [IEnumerator&lt;T&gt;](IEnumerator&lt;T&gt;) - creates enumerator on `this` enumerable
+* getEnumerator(): [IEnumerator&lt;T&gt;](API-Reference#ienumeratort) - creates enumerator on `this` enumerable
