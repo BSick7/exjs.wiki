@@ -4,7 +4,7 @@ getEnumerator(): IEnumerator<T>;
 ```
 Creates an enumerator on `this` enumerable.
 
-#### aggregate
+### aggregate
 ```typescript
 aggregate<TAccumulate>(seed: TAccumulate, accumulator: (acc: TAccumulate, cur: T) => TAccumulate): TAccumulate;
 ```
