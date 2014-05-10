@@ -57,17 +57,20 @@ Counts the number of items.  Can optionally filter items using the `predicate` f
 ```typescript
 distinct(comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 ```
+Enumerates items to discover distinct items.  If `comparer` is not specified, uses strict equality `===` to check for distinctness.  Otherwise, `comparer` is used to verify whether `f` and `s` are the same.
 
 #### except
 ```typescript
 except(second: IEnumerable<T>, comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 except(second: T[], comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 ```
+Calculates the complement (`this` \ `second`).  If `comparer` is not specified, uses strict equality `===` to compare.  Otherwise, `comparer` is used to verify whether `f` and `s` are the same.
 
 #### first
 ```typescript
 first(match?: (t: T) => boolean): T;
 ```
+Finds the first item that passes the `match` function.  If no `match` function is specified, returns the first item.  If `this` enumerable is empty, returns `undefined`.
 
 #### groupBy
 ```typescript
