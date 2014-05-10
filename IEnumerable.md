@@ -103,11 +103,13 @@ last(match?: (t: T) => boolean): T;
 ```typescript
 max(selector?: (t: T) => number): number;
 ```
+Uses Math.max to determine the max of all items.  Can optionally project items to numbers using `selector` function.
 
 ### min
 ```typescript
 min(selector?: (t: T) => number): number;
 ```
+Uses Math.min to determine the min of all items.  Can optionally project items to numbers using `selector` function.
 
 ### orderBy
 ```typescript
@@ -123,11 +125,13 @@ orderByDescending<TKey>(keySelector: (t: T) => TKey, comparer?: (f: TKey, s: TKe
 ```typescript
 reverse(): IEnumerable<T>;
 ```
+Reverses order of items.
 
 ### select
 ```typescript
 select<TResult>(selector: (t: T, index?: number) => TResult): IEnumerable<TResult>;
 ```
+**Does not enumerate.** Projects items to new objec
 
 ### selectMany
 ```typescript
@@ -149,21 +153,25 @@ skipWhile(predicate: (t: T, index?: number) => boolean): IEnumerable<T>;
 ```typescript
 sum(selector?: (t: T) => number): number;
 ```
+Adds all items.  Can optionally project items to numbers using `selector` function.
 
 ### take
 ```typescript
 take(count: number): IEnumerable<T>;
 ```
+**Does not enumerate**.  Creates an IEnumerable that only takes `count` items.
 
 ### takeWhile
 ```typescript
 takeWhile(predicate: (t: T, index?: number) => boolean): IEnumerable<T>;
 ```
+**Does not enumerate**.  Creates an IEnumerable that takes items while `predicate` function is satisfied.
 
 ### toArray
 ```typescript
 toArray(): T[];
 ```
+Enumerates items and places into an array.
 
 ### union
 ```typescript
@@ -176,7 +184,7 @@ Calculates the union (`this` ∪ `second`).  If `comparer` is not specified, use
 ```typescript
 where(filter: (t: T) => boolean): IEnumerable<T>;
 ```
-
+**Does not enumerate.**  Creates an IEnumerable with items that satisfy `filter` function.
 
 ### zip
 ```typescript
