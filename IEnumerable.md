@@ -1,3 +1,6 @@
+## IEnumerable&lt;T&gt;
+Provides an interface for enumerating data sets, transforming, and manipulating data.
+
 ### getEnumerator
 ```typescript
 getEnumerator(): IEnumerator<T>;
