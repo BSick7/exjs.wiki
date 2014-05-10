@@ -29,7 +29,7 @@ Verifies that a projection of any item using the `predicate` function evaluates 
 ```typescript
 apply<T>(action: (t: T, index?: number) => void): IEnumerable<T>;
 ```
-**Does not enumerate.** Applies `action` function to all items in the list upon execution.
+**Does not enumerate.**  Creates an IEnumerable that applies `action` function to all items.
 
 ### at
 ```typescript
@@ -48,7 +48,7 @@ Aggregates all items by taking the average.  Can optionally project items using 
 concat(second: IEnumerable<T>): IEnumerable<T>;
 concat(second: T[]): IEnumerable<T>;
 ```
-**Does not enumerate.** Concatenates `this` IEnumerable and another IEnumerable or Array into one single IEnumerable.
+**Does not enumerate.** Creates a single IEnumerable with `this` items immediately preceding items from `second`.
 
 ### count
 ```typescript
@@ -60,14 +60,14 @@ Counts the number of items.  Can optionally filter items using the `predicate` f
 ```typescript
 distinct(comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 ```
-Enumerates items to discover distinct items.  If `comparer` is not specified, uses strict equality `===` to check for distinctness.  Otherwise, `comparer` is used to verify whether `f` and `s` are the same.
+Creates an IEnumerable with distinct items.  If `comparer` is not specified, uses strict equality `===` to check for distinctness.  Otherwise, `comparer` is used to verify whether `f` and `s` are the same.
 
 ### except
 ```typescript
 except(second: IEnumerable<T>, comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 except(second: T[], comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 ```
-Calculates the complement (`this` \ `second`).  If `comparer` is not specified, uses strict equality `===` to compare.  Otherwise, `comparer` is used to verify whether `f` and `s` are the same.
+Creates an IEnumerable from the set complement (`this` \ `second`).  If `comparer` is not specified, uses strict equality `===` to compare.  Otherwise, `comparer` is used to verify whether `f` and `s` are the same.
 
 ### first
 ```typescript
@@ -86,18 +86,20 @@ Groups items into `IEnumerable<IGrouping<TKey, T>>` using the `keySelector` func
 intersect(second: IEnumerable<T>, comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 intersect(second: T[], comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 ```
-Calculates the intersection (`this` ∩ `second`).  If `comparer` is not specified, uses strict equality `===` to compare.  Otherwise, `comparer` is used to verify whether `f` and `s` are the same.
+Creates an IEnumerable from the set intersection (`this` ∩ `second`).  If `comparer` is not specified, strict equality `===` is used to compare.  Otherwise, `comparer` is used to verify whether `f` and `s` are the same.
 
 ### join
 ```typescript
 join<TInner, TKey, TResult>(inner: IEnumerable<TInner>, outerKeySelector: (t: T) => TKey, innerKeySelector: (t: TInner) => TKey, resultSelector: (o: T, i: TInner) => TResult, comparer?: (k1: TKey, k2: TKey) => boolean): IEnumerable<TResult>;
 join<TInner, TKey, TResult>(inner: TInner[], outerKeySelector: (t: T) => TKey, innerKeySelector: (t: TInner) => TKey, resultSelector: (o: T, i: TInner) => TResult, comparer?: (k1: TKey, k2: TKey) => boolean): IEnumerable<TResult>;
 ```
+Creates an IEnumerable from the set cross product (`this` × `inner`).  Items are included where resulting keys from `outerKeySelector` and `innerKeySelector` match.  If `comparer` is not specified, strict equality `===` is used to compare.  Otherwise, `comparer` is used to verify whether `k1` and `k2` are the same.
 
 ### last
 ```typescript
 last(match?: (t: T) => boolean): T;
 ```
+Finds the last item that matches `match` function.  If no `match` function is specified, returns the last item.  If `this` enumerable is empty, returns `undefined`. 
 
 ### max
 ```typescript
@@ -178,7 +180,7 @@ Enumerates items and places into an array.
 union(second: IEnumerable<T>, comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 union(second: T[], comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 ```
-Calculates the union (`this` ∪ `second`).  If `comparer` is not specified, uses strict equality `===` to compare.  Otherwise, `comparer` is used to verify whether `f` and `s` are the same.
+Creates an IEnumerable from the set union (`this` ∪ `second`).  If `comparer` is not specified, uses strict equality `===` to compare.  Otherwise, `comparer` is used to verify whether `f` and `s` are the same.
 
 ### where
 ```typescript
