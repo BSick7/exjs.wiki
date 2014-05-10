@@ -2,32 +2,57 @@
 ```typescript
 getEnumerator(): IEnumerator<T>;
 ```
-creates an enumerator on `this` enumerable
+Creates an enumerator on `this` enumerable.
 
 #### aggregate
 ```typescript
 aggregate<TAccumulate>(seed: TAccumulate, accumulator: (acc: TAccumulate, cur: T) => TAccumulate): TAccumulate;
 ```
-aggregates items beginning with a `seed` value and an `accumulator` function
+Aggregates items beginning with a `seed` value and an `accumulator` function.
 
 #### all
 ```typescript
 all(predicate?: (t: T, index?: number) => boolean): boolean;
 ```
-verifies that projections of all items using the `predicate` function evaluate to true.
+Verifies that projections of all items using the `predicate` function evaluate to true.
 
 #### any
 ```typescript
 any(predicate?: (t: T, index?: number) => boolean): boolean;
 ```
-verifies that a projection of any item using the `predicate` function evaluates to true.
+Verifies that a projection of any item using the `predicate` function evaluates to true.
 
-* apply<T>(action: (t: T, index?: number) => void): IEnumerable<T>;
-* at(index: number): T;
-* average(selector?: (t: T) => number): number;
-* concat(second: IEnumerable<T>): IEnumerable<T>;
-* concat(second: T[]): IEnumerable<T>;
-* count(predicate?: (t: T) => boolean): number;
+#### apply
+```typescript
+apply<T>(action: (t: T, index?: number) => void): IEnumerable<T>;
+```
+**Does not enumerate.** Applies `action` function to all items in the list upon execution.
+
+#### at
+```typescript
+at(index: number): T;
+```
+Retrieves the item at `index`.
+
+#### average
+```typescript
+average(selector?: (t: T) => number): number;
+```
+Aggregates all items by taking the average.  Can optionally project items using `selector` function to use for averaging.
+
+#### concat
+```typescript
+concat(second: IEnumerable<T>): IEnumerable<T>;
+concat(second: T[]): IEnumerable<T>;
+```
+**Does not enumerate.** Concatenates an IEnumerable or Array into one single IEnumerable.
+
+#### count
+```typescript
+count(predicate?: (t: T) => boolean): number;
+```
+Counts the number of items.  Can optionally filter items using the `predicate` function.
+
 * distinct(comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 * except(second: IEnumerable<T>, comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 * except(second: T[], comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
