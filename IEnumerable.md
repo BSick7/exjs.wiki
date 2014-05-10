@@ -1,4 +1,4 @@
-#### getEnumerator
+## getEnumerator
 ```typescript
 getEnumerator(): IEnumerator<T>;
 ```
