@@ -31,3 +31,4 @@ var m1s = e.toArray();
 * [IOrderedEnumerable](IOrderedEnumerable)
 * [IGrouping](IGrouping)
 * [Utilities](Utilities)
+* [fromJson](fromJson)
