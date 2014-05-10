@@ -18,10 +18,31 @@ class Batch {
     entries: Entry[] = [];
 }
 class Person {
+    name: string;
 }
 class Entry {
     id: number;
 }
 
 
+var json = [
+  {
+    owner: {
+      name: 'John Doe'
+    },
+    entries: [
+      { id: 1 },
+      { id: 2 }
+    ]
+  },
+  {
+    owner: {
+      name: 'Jane Doe'
+    },
+    entries: []
+  }
+];
+
+var batches = json.en().select(batch => Batch.fromJson(batch)).toArray();
+// batches results in Batch[] with data filled in from json.
 ```
