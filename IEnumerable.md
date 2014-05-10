@@ -105,29 +105,31 @@ Finds the last item that matches `match` function.  If no `match` function is sp
 ```typescript
 max(selector?: (t: T) => number): number;
 ```
-Uses Math.max to determine the max of all items.  Can optionally project items to numbers using `selector` function.
+Uses Math.max to determine the max of all items.  The optional `selector` function can be used to project items to numbers.
 
 ### min
 ```typescript
 min(selector?: (t: T) => number): number;
 ```
-Uses Math.min to determine the min of all items.  Can optionally project items to numbers using `selector` function.
+Uses Math.min to determine the min of all items.  The optional `selector` function can be used to project items to numbers.
 
 ### orderBy
 ```typescript
 orderBy<TKey>(keySelector: (t: T) => TKey, comparer?: (f: TKey, s: TKey) => number): IOrderedEnumerable<T>;
 ```
+**Does not enumerate.** Creates an [IOrderedIEnumerable<T>](IOrderedEnumerable) by ordering based on the key from the `keySelector` function.  The optional `comparer` function can be used for custom comparison.
 
 ### orderByDescending
 ```typescript
 orderByDescending<TKey>(keySelector: (t: T) => TKey, comparer?: (f: TKey, s: TKey) => number): IOrderedEnumerable<T>;
 ```
+**Does not enumerate.** Creates an [IOrderedIEnumerable<T>](IOrderedEnumerable) by ordering in descending order based on the key from the `keySelector` function.  The optional `comparer` function can be used for custom comparison.
 
 ### reverse
 ```typescript
 reverse(): IEnumerable<T>;
 ```
-Reverses order of items.
+Creates an IEnumerable from the reverse order of items.
 
 ### select
 ```typescript
@@ -140,16 +142,19 @@ select<TResult>(selector: (t: T, index?: number) => TResult): IEnumerable<TResul
 selectMany<TResult>(selector: (t: T) => IEnumerable<TResult>): IEnumerable<TResult>;
 selectMany<TResult>(selector: (t: T) => TResult[]): IEnumerable<TResult>;
 ```
+**Does not enumerate.**  Creates an IEnumerable from a flattened projection of elements.  The `selector` function should return an IEnumerable or Array that is used to concatenate to the resulting IEnumerable.
 
 ### skip
 ```typescript
 skip(count: number): IEnumerable<T>;
 ```
+**Does not enumerate.**  Creates an IEnumerable that begins after `count` items.
 
 ### skipWhile
 ```typescript
 skipWhile(predicate: (t: T, index?: number) => boolean): IEnumerable<T>;
 ```
+**Does not enumerate.**  Creates an IEnumerable skipping items while `predicate` function is satisfied.
 
 ### sum
 ```typescript
@@ -193,3 +198,4 @@ where(filter: (t: T) => boolean): IEnumerable<T>;
 zip<TSecond, TResult>(second: IEnumerable<TSecond>, resultSelector: (f: T, s: TSecond) => TResult): IEnumerable<TResult>;
 zip<TSecond, TResult>(second: TSecond[], resultSelector: (f: T, s: TSecond) => TResult): IEnumerable<TResult>;
 ```
+Creates an IEnumerable from a matching of elements from `this` and `second`.  Items matching indices are passed through the `resultSelector` function to create a resulting object.
