@@ -30,3 +30,4 @@ var m1s = e.toArray();
 * [IEnumerable](IEnumerable)
 * [IOrderedEnumerable](IOrderedEnumerable)
 * [IGrouping](IGrouping)
+* [Utilities](Utilities)
