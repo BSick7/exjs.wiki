@@ -79,6 +79,7 @@ Finds the first item that passes the `match` function.  If no `match` function i
 ```typescript
 groupBy<TKey>(keySelector: (t: T) => TKey, comparer?: (k1: TKey, k2: TKey) => boolean): IEnumerable<IGrouping<TKey, T>>;
 ```
+Groups items into `IEnumerable<IGrouping<TKey, T>>` using the `keySelector` function to project a key element.  If `comparer` is not specified, uses strict equality `===` to compare the keys from `keySelector` function.  Otherwise, `comparer` is used to verify `k1` and `k2` are the same.  The first key seen in a group will be used as the `key` in the group.  See [IGrouping](IGrouping).
 
 ### intersect
 ```typescript
