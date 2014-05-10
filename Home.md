@@ -28,4 +28,5 @@ var m1s = e.toArray();
 ### API Reference
 * [IEnumerator](IEnumerator)
 * [IEnumerable](IEnumerable)
+* [IOrderedEnumerable](IOrderedEnumerable)
 * [IGrouping](IGrouping)
