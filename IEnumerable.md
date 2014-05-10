@@ -41,7 +41,7 @@ Retrieves the item at `index`.
 ```typescript
 average(selector?: (t: T) => number): number;
 ```
-Aggregates all items by taking the average.  Can optionally project items using `selector` function to use for averaging.
+Aggregates all items by taking the average.  The optional `selector` function can be used to project items to numbers.
 
 ### concat
 ```typescript
@@ -54,7 +54,7 @@ concat(second: T[]): IEnumerable<T>;
 ```typescript
 count(predicate?: (t: T) => boolean): number;
 ```
-Counts the number of items.  Can optionally filter items using the `predicate` function.
+Counts the number of items.  The optional `predicate` function can be used to filter items.
 
 ### distinct
 ```typescript
