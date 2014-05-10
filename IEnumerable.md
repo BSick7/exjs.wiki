@@ -86,6 +86,7 @@ Groups items into `IEnumerable<IGrouping<TKey, T>>` using the `keySelector` func
 intersect(second: IEnumerable<T>, comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 intersect(second: T[], comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 ```
+Calculates the intersection (`this` ∩ `second`).  If `comparer` is not specified, uses strict equality `===` to compare.  Otherwise, `comparer` is used to verify whether `f` and `s` are the same.
 
 ### join
 ```typescript
