@@ -25,4 +25,4 @@ var m1s = e.toArray();
 // Now we have enumerated and projected 'member1' to a separate array.
 ```
 
-* [API Reference](API-Reference)
+### API Reference
