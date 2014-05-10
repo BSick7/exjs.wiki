@@ -25,12 +25,8 @@ var m1s = e.toArray();
 // Now we have enumerated and projected 'member1' to a separate array.
 ```
 
-#### [IEnumerator&lt;T&gt;](IEnumerator&lt;T&gt;)
-* current: T - current enumerator item
-* moveNext(): boolean - advances enumerator position, returns false if no elements are left
-
-
-#### IEnumerable&lt;T&gt;
+#### [IEnumerator](IEnumerator)
+#### [IEnumerable](IEnumerable)
 * getEnumerator(): [IEnumerator&lt;T&gt;](API-Reference#ienumeratort) - creates enumerator on `this` enumerable
 * aggregate<TAccumulate>(seed: TAccumulate, accumulator: (acc: TAccumulate, cur: T) => TAccumulate): TAccumulate;
 * all(predicate?: (t: T, index?: number) => boolean): boolean;
