@@ -170,11 +170,13 @@ toArray(): T[];
 union(second: IEnumerable<T>, comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 union(second: T[], comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 ```
+Calculates the union (`this` ∪ `second`).  If `comparer` is not specified, uses strict equality `===` to compare.  Otherwise, `comparer` is used to verify whether `f` and `s` are the same.
 
 ### where
 ```typescript
 where(filter: (t: T) => boolean): IEnumerable<T>;
 ```
+
 
 ### zip
 ```typescript
