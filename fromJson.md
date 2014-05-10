@@ -1,0 +1,27 @@
+## fromJson
+```typescript
+interface Function {
+    fromJson<T>(o: any, mappingOverrides?: any): T;
+}
+```
+This can be used to easily project a class definition on a raw json object.  Subproperties can also be mapped using a static `$jsonMappings` member on the parent class.  These mappings can be overriden using the optional `mappingOverrides` json input.
+
+The following example illustrates usage.  Note that you can also map arrays of subproperties by placing the projection function inside an Array as the first and only element.
+```typescript
+class Batch {
+    static $jsonMappings = {
+        'owner': x => Person.fromJson(x),
+        'entries': [x => Entry.fromJson(x)]
+    };
+
+    owner: Person = null;
+    entries: Entry[] = [];
+}
+class Person {
+}
+class Entry {
+    id: number;
+}
+
+
+```
