@@ -1,8 +1,27 @@
+#### getEnumerator
+```typescript
+getEnumerator(): IEnumerator<T>;
+```
+creates an enumerator on `this` enumerable
 
-* getEnumerator(): [IEnumerator&lt;T&gt;](API-Reference#ienumeratort) - creates enumerator on `this` enumerable
-* aggregate<TAccumulate>(seed: TAccumulate, accumulator: (acc: TAccumulate, cur: T) => TAccumulate): TAccumulate;
-* all(predicate?: (t: T, index?: number) => boolean): boolean;
-* any(predicate?: (t: T, index?: number) => boolean): boolean;
+#### aggregate
+```typescript
+aggregate<TAccumulate>(seed: TAccumulate, accumulator: (acc: TAccumulate, cur: T) => TAccumulate): TAccumulate;
+```
+aggregates items beginning with a `seed` value and an `accumulator` function
+
+#### all
+```typescript
+all(predicate?: (t: T, index?: number) => boolean): boolean;
+```
+verifies that projections of all items using the `predicate` function evaluate to true.
+
+#### any
+```typescript
+any(predicate?: (t: T, index?: number) => boolean): boolean;
+```
+verifies that a projection of any item using the `predicate` function evaluates to true.
+
 * apply<T>(action: (t: T, index?: number) => void): IEnumerable<T>;
 * at(index: number): T;
 * average(selector?: (t: T) => number): number;
@@ -12,7 +31,7 @@
 * distinct(comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 * except(second: IEnumerable<T>, comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
 * except(second: T[], comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
-        first(match?: (t: T) => boolean): T;
+* first(match?: (t: T) => boolean): T;
         groupBy<TKey>(keySelector: (t: T) => TKey, comparer?: (k1: TKey, k2: TKey) => boolean): IEnumerable<IGrouping<TKey, T>>;
         intersect(second: IEnumerable<T>, comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
         intersect(second: T[], comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
