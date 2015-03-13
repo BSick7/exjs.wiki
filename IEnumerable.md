@@ -180,6 +180,13 @@ toArray(): T[];
 ```
 Enumerates items and places into an array.
 
+### traverse (>= v0.2.9)
+```typescript
+traverse(selector: (t: T) => T[]): IEnumerable<T>;
+traverse(selector: (t: T) => IEnumerable<T>): IEnumerable<T>;
+```
+Creates an `IEnumerable` that traverses a hierarchical data structure.  Traverses children by using `selector` to walk children.
+
 ### union
 ```typescript
 union(second: IEnumerable<T>, comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
