@@ -185,7 +185,7 @@ Enumerates items and places into an array.
 traverse(selector: (t: T) => T[]): IEnumerable<T>;
 traverse(selector: (t: T) => IEnumerable<T>): IEnumerable<T>;
 ```
-Creates an `IEnumerable` that traverses a hierarchical data structure.  Traverses children by using `selector` to walk children.
+Creates an `IEnumerable` that traverses a hierarchical data structure.  Resulting `IEnumerable` is a pre-order traversal of the tree using `selector` to walk children.
 
 ### union
 ```typescript
