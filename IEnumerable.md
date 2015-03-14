@@ -1,6 +1,42 @@
 ## IEnumerable&lt;T&gt;
 Provides an interface for enumerating data sets, transforming, and manipulating data.
 
+## Methods (* - deferred execution)
+- [getEnumerator](#getEnumerator)
+- [aggregate](#aggregate)
+- [all](#all)
+- [any](#any)
+- *[apply](#apply)
+- [at](#at)
+- [average](#average)
+- *[concat](#concat)
+- [count](#count)
+- [distinct](#distinct)
+- *[except](#except)
+- [first](#first)
+- [groupBy](#groupBy)
+- [intersect](#intersect)
+- [join](#join)
+- [last](#last)
+- [max](#max)
+- [min](#min)
+- *[orderBy](#orderBy)
+- *[orderByDescending](#orderByDescending)
+- [reverse](#reverse)
+- *[select](#select)
+- *[selectMany](#selectMany)
+- *[skip](#skip)
+- *[skipWhile](#skipWhile)
+- [sum](#sum)
+- *[take](#take)
+- *[takeWhile](#takeWhile)
+- [toArray](#toArray)
+- *[traverse](#traverse)
+- *[traverseUnique](#traverseUnique)
+- [union](#union)
+- *[where](#where)
+- [zip](#zip)
+
 ### getEnumerator
 ```typescript
 getEnumerator(): IEnumerator<T>;
