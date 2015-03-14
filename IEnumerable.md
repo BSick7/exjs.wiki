@@ -181,7 +181,7 @@ toArray(): T[];
 Enumerates items and places into an array.
 
 ### traverse 
-(>= v0.2.9)
+>= v0.2.9
 ```typescript
 traverse(selector: (t: T) => T[]): IEnumerable<T>;
 traverse(selector: (t: T) => IEnumerable<T>): IEnumerable<T>;
@@ -189,7 +189,7 @@ traverse(selector: (t: T) => IEnumerable<T>): IEnumerable<T>;
 **Does not enumerate.** Creates an `IEnumerable` that traverses a hierarchical data structure.  Resulting `IEnumerable` is a pre-order traversal of the tree using `selector` to walk children.
 
 ### traverseUnique 
-(>= v0.2.10)
+>= v0.2.10
 ```typescript
 traverseUnique(selector: (t: T) => T[], matcher?: (t1: T, t2: T) => boolean): IEnumerable<T>;
 traverseUnique(selector: (t: T) => IEnumerable<T>, matcher?: (t1: T, t2: T) => boolean): IEnumerable<T>;
