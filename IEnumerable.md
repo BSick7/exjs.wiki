@@ -187,6 +187,13 @@ traverse(selector: (t: T) => IEnumerable<T>): IEnumerable<T>;
 ```
 Creates an `IEnumerable` that traverses a hierarchical data structure.  Resulting `IEnumerable` is a pre-order traversal of the tree using `selector` to walk children.
 
+### traverseUnique (>= v0.2.10)
+```typescript
+traverseUnique(selector: (t: T) => T[], matcher?: (t1: T, t2: T) => boolean): IEnumerable<T>;
+traverseUnique(selector: (t: T) => IEnumerable<T>, matcher?: (t1: T, t2: T) => boolean): IEnumerable<T>;
+```
+Traverses just like traverse with circular reference checking.  Uses optional `matcher` to test equality.  If `matcher` is not specified, uses `===` to test for equality.
+
 ### union
 ```typescript
 union(second: IEnumerable<T>, comparer?: (f: T, s: T) => boolean): IEnumerable<T>;
