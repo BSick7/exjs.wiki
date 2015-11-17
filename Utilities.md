@@ -1,5 +1,13 @@
 This page lists all the utility functions for exjs.
 
+### anonymous
+```typescript
+declare module exjs {
+    function anonymous<T>(iterator: (en: IEnumerator<T>) => boolean): IEnumerableEx<T>;
+}
+```
+Creates an [IEnumerable](IEnumerable) with an anonymous [IEnumerator](IEnumerator).  This helps the developer quickly create an enumerable while focusing on the enumeration procedure.
+
 ### range
 ```typescript
 declare module exjs {
