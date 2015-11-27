@@ -48,7 +48,10 @@ var batches = json.en().select(batch => Batch.fromJson(batch)).toArray();
 ```
 
 ### Process
-exjs is intended to automate mapping structured data.  By default, every member on the input object will be mapped onto the output object.  The following list describes the mode of operations.  Each progressive step will ignore members that have already been mapped.
-1. Run through each member in `mappingOverrides`.
-2. Run through each member in `$jsonMappings` static member.
-3. Run through the remaining keys in the input object.
+exjs is intended to automate mapping structured data.  By default, every member on the input object will be mapped onto the output object.  
+
+The following list describes the mode of operations.  Each progressive step will ignore members that have already been mapped.
+
++ Run through each member in `mappingOverrides`.
++ Run through each member in `$jsonMappings` static member.
++ Run through the remaining keys in the input object.
