@@ -6,6 +6,7 @@ Provides an interface for enumerating data sets, transforming, and manipulating 
 - [aggregate](#aggregate)
 - [all](#all)
 - [any](#any)
+- *[append](#append)
 - *[apply](#apply)
 - [at](#at)
 - [average](#average)
@@ -22,6 +23,7 @@ Provides an interface for enumerating data sets, transforming, and manipulating 
 - [min](#min)
 - *[orderBy](#orderBy)
 - *[orderByDescending](#orderByDescending)
+- *[prepend](#prepend)
 - [reverse](#reverse)
 - *[select](#select)
 - *[selectMany](#selectMany)
@@ -60,6 +62,13 @@ Verifies that projections of all items using the `predicate` function evaluate t
 any(predicate?: (t: T, index?: number) => boolean): boolean;
 ```
 Verifies that a projection of any item using the `predicate` function evaluates to true.
+
+### append
+```typescript
+append(...items: T[]): IEnumerable<T>;
+```
+**Does not enumerate.** Creates an [IEnumerable<T>](IEnumerable) by appending the input items.
+This allows individual items to be inserted at the end of the enumeration.
 
 ### apply
 ```typescript
@@ -160,6 +169,13 @@ orderBy<TKey>(keySelector: (t: T) => TKey, comparer?: (f: TKey, s: TKey) => numb
 orderByDescending<TKey>(keySelector: (t: T) => TKey, comparer?: (f: TKey, s: TKey) => number): IOrderedEnumerable<T>;
 ```
 **Does not enumerate.** Creates an [IOrderedEnumerable<T>](IOrderedEnumerable) by ordering in descending order based on the key from the `keySelector` function.  The optional `comparer` function can be used for custom comparison.
+
+### prepend
+```typescript
+prepend(...items: T[]): IEnumerable<T>;
+```
+**Does not enumerate.** Creates an [IEnumerable<T>](IEnumerable) by prepending the input items.
+This allows individual items to be inserted at the beginning of the enumeration.
 
 ### reverse
 ```typescript
