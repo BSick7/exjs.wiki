@@ -63,7 +63,7 @@ any(predicate?: (t: T, index?: number) => boolean): boolean;
 ```
 Verifies that a projection of any item using the `predicate` function evaluates to true.
 
-### append
+### append (v0.4.0)
 ```typescript
 append(...items: T[]): IEnumerable<T>;
 ```
@@ -170,7 +170,7 @@ orderByDescending<TKey>(keySelector: (t: T) => TKey, comparer?: (f: TKey, s: TKe
 ```
 **Does not enumerate.** Creates an [IOrderedEnumerable<T>](IOrderedEnumerable) by ordering in descending order based on the key from the `keySelector` function.  The optional `comparer` function can be used for custom comparison.
 
-### prepend
+### prepend (v0.4.0)
 ```typescript
 prepend(...items: T[]): IEnumerable<T>;
 ```
