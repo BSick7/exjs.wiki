@@ -15,10 +15,12 @@ Provides an interface for enumerating data sets, transforming, and manipulating 
 - [distinct](#distinct)
 - *[except](#except)
 - [first](#first)
+- [firstIndex](#firstIndex)
 - [groupBy](#groupBy)
 - [intersect](#intersect)
 - [join](#join)
 - [last](#last)
+- [lastIndex](#lastIndex)
 - [max](#max)
 - [min](#min)
 - *[orderBy](#orderBy)
@@ -120,6 +122,13 @@ first(match?: (t: T) => boolean): T;
 ```
 Finds the first item that passes the `match` function.  If no `match` function is specified, returns the first item.  If `this` enumerable is empty, returns `undefined`.
 
+### firstIndex
+```typescript
+firstIndex (match?: (t: T) => boolean): number;
+```
+
+Finds the first item that passes the `match` function.  If there are no items, returns -1.  If no `match` function is specified, this will return -1 with an empty enumerable or 0 with a non-empty enumerable.
+
 ### groupBy
 ```typescript
 groupBy<TKey>(keySelector: (t: T) => TKey, comparer?: (k1: TKey, k2: TKey) => boolean): IEnumerable<IGrouping<TKey, T>>;
@@ -145,6 +154,13 @@ Creates an IEnumerable from the set cross product (`this` × `inner`).  Items ar
 last(match?: (t: T) => boolean): T;
 ```
 Finds the last item that matches `match` function.  If no `match` function is specified, returns the last item.  If `this` enumerable is empty, returns `undefined`. 
+
+### lastIndex
+```typescript
+lastIndex (match?: (t: T) => boolean): number;
+```
+
+Finds the last item that passes the `match` function.  If there are no items, returns -1.  If no `match` function is specified, this will return -1 with an empty enumerable or (n - 1) with a non-empty enumerable.
 
 ### max
 ```typescript
